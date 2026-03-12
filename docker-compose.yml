@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: pptbuilders_backend
+    restart: unless-stopped
+    ports:
+      - "5277:8000"
+    volumes:
+      - ./backend/construction.db:/app/construction.db
+
+  frontend:
+    build: ./frontend
+    container_name: pptbuilders_frontend
+    restart: unless-stopped
+    ports:
+      - "5276:80"
+    depends_on:
+      - backend
